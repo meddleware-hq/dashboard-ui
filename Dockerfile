@@ -10,7 +10,7 @@
 # chain-configured; img-src allows https:/data:/blob: for on-chain images and local previews.
 ARG CSP="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 
-FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
+FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
 
 WORKDIR /app
 
@@ -56,7 +56,7 @@ RUN npx mw-check-csp-inline "${CSP}" dist
 # ── runtime stage ─────────────────────────────────────────────────────────────
 # static-server is a minimal Go binary image. SPA_FALLBACK serves index.html
 # for any extensionless path (Vue Router history mode).
-FROM quay.io/meddleware-org/static-server:0.1.14@sha256:27f3d7a61f19a95b3abfc991d813a178bc1995a15e60f16a35a8a5a6dda4ce8e
+FROM quay.io/meddleware-org/static-server:0.1.16@sha256:c602355de6599f825a00a80a416202596d864699199c8a56d99b1e1235a31bc5
 ARG CSP
 ENV CONTENT_SECURITY_POLICY="${CSP}"
 
