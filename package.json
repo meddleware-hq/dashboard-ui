@@ -7,7 +7,7 @@
   "license": "0BSD",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/meddleware-org/dashboard-ui.git"
+    "url": "git+https://github.com/meddleware-hq/dashboard-ui.git"
   },
   "type": "module",
   "files": [

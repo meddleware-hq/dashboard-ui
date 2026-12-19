@@ -126,7 +126,7 @@ jobs:
   # DejaVu fonts. Pinned by commit hash with the version in a comment, as every action is, so Dependabot moves it.
   e2e:
     name: Browser tests
-    uses: meddleware-org/frontend-config/.github/workflows/browser-tests.yml@0ad8d3ba186c7c4d394f81e8ccbd8f926e236214 # v0.0.22
+    uses: meddleware-hq/frontend-config/.github/workflows/browser-tests.yml@0ad8d3ba186c7c4d394f81e8ccbd8f926e236214 # v0.0.22
     with:
       label: "Browser tests (routes, tool tabs, accessibility sweep)"
       upgrade-npm: true

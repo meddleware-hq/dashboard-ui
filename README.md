@@ -5,7 +5,7 @@ tools in one place and one wallet connection for all of them (the Walrus Storage
 of one tool console, and the Treasury). Each tool comes from its own package, inside one shell with a network selector. It holds no financial logic: every number is read from the chain by the embedded tool.
 
 - **Stack:** Vue 3, Vite, `@meddleware/design-tokens`, `@meddleware/ui`, `@meddleware/wallet-adapter`.
-- **Image:** `quay.io/meddleware-org/dashboard-ui`, built on `quay.io/meddleware-org/static-server` (see `Dockerfile`).
+- **Image:** `quay.io/meddleware/dashboard-ui`, built on `quay.io/meddleware/static-server` (see `Dockerfile`).
 - **Context for contributors and agents:** [CLAUDE.md](CLAUDE.md); the security review is `docs/audit/dashboard-ui-audit.md`.
 - **Licence:** BSD Zero Clause ([0BSD](LICENSE)).
 

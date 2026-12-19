@@ -38,7 +38,7 @@ describe('CI (node-ci.yml)', () => {
 
   // The browser tests are the fleet's reusable workflow (frontend-config, FU-0025), pinned by a full commit hash like every action, run with the newer npm this app builds with.
   it('runs the browser tests through the fleet reusable workflow, pinned by commit hash', () => {
-    expect(ci).toMatch(/uses: meddleware-org\/frontend-config\/\.github\/workflows\/browser-tests\.yml@[0-9a-f]{40} # v\d+\.\d+\.\d+/)
+    expect(ci).toMatch(/uses: meddleware-hq\/frontend-config\/\.github\/workflows\/browser-tests\.yml@[0-9a-f]{40} # v\d+\.\d+\.\d+/)
     expect(ci).toMatch(/upgrade-npm: true/)
   })
 
