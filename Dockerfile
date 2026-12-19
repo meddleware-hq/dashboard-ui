@@ -56,7 +56,7 @@ RUN npx mw-check-csp-inline "${CSP}" dist
 # ── runtime stage ─────────────────────────────────────────────────────────────
 # static-server is a minimal Go binary image. SPA_FALLBACK serves index.html
 # for any extensionless path (Vue Router history mode).
-FROM quay.io/meddleware-org/static-server:0.1.16@sha256:c602355de6599f825a00a80a416202596d864699199c8a56d99b1e1235a31bc5
+FROM quay.io/meddleware/static-server:0.1.17@sha256:0cc2f424485e4f2bf0f0e129bf85975cdc18322e45817f789164ae2d912b4ec6
 ARG CSP
 ENV CONTENT_SECURITY_POLICY="${CSP}"
 
