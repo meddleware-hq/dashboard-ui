@@ -161,6 +161,8 @@ jobs:
     name: Merge + sign (quay.io + Docker Hub)
     # The merge waits for both architectures.
     needs: [build-docker-amd64-public, build-docker-arm64-public]
+    # Runs when nothing before it failed; the skipped CI fallback above it must not skip this job.
+    if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-latest
     # The merged digest, for the mirror job.
     outputs:

@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 Releases before 0.1.85 are recorded in the git history only.
 
+## [0.1.115] - 2026-12-20
+
+### Fixed
+
+- The release workflow now builds the image (the merge-and-sign job was skipped when the green-CI read made the fallback CI job skip, so 0.1.114 published to npm without one), and the embedded apps moved to the re-released versions (`@meddleware/sealed-storage-ui` 0.0.62, `@meddleware/token-issuance-ui` 0.0.62, `@meddleware/treasury-ui` 0.0.41, `@meddleware/walrus-storage-ui` 0.1.85).
+
 ## [0.1.114] - 2026-12-20
 
 ### Changed
