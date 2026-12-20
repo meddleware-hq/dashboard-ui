@@ -1,6 +1,6 @@
-// Release-gate contract (audit F10, F13, F14, F15): both release workflows run exactly what CI runs, CI runs
-// every check this repository has, and the image build refuses an inline script. A check removed from CI
-// (or a release path that skips it) fails here.
+// Release-gate contract (audit F10, F13, F14, F15): both release workflows prove the tagged commit passed exactly what CI runs
+// (by reading its green result, or by running CI when there is none), CI runs every check this repository has, and the image
+// build refuses an inline script. A check removed from CI (or a release path that skips it) fails here.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -36,9 +36,9 @@ describe('CI (node-ci.yml)', () => {
     expect(ci).toContain(step)
   })
 
-  // The browser tests are the fleet's reusable workflow (frontend-config, FU-0025), pinned by a full commit hash like every action, run with the newer npm this app builds with.
+  // The browser tests are the fleet's reusable workflow (web-foundation, FU-0025), pinned by a full commit hash like every action, run with the newer npm this app builds with.
   it('runs the browser tests through the fleet reusable workflow, pinned by commit hash', () => {
-    expect(ci).toMatch(/uses: meddleware-hq\/frontend-config\/\.github\/workflows\/browser-tests\.yml@[0-9a-f]{40} # v\d+\.\d+\.\d+/)
+    expect(ci).toMatch(/uses: meddleware-hq\/web-foundation\/\.github\/workflows\/browser-tests\.yml@[0-9a-f]{40} # a commit of meddleware-hq\/web-foundation/)
     expect(ci).toMatch(/upgrade-npm: true/)
   })
 
@@ -60,13 +60,22 @@ describe('CI (node-ci.yml)', () => {
   })
 })
 
-// Both release workflows run the full CI workflow before anything is built or published.
+// Both release workflows prove CI passed on the tagged commit before anything is built or published: the verify job reads the green
+// result of node-ci.yml for that commit, and a fallback job runs the full CI workflow when there is no such result.
 describe('release workflows', () => {
   it.each(['.github/workflows/docker-publish.yml', '.github/workflows/npm-publish.yml'])(
-    '%s runs the full CI workflow before anything is built or published',
+    '%s reads the green CI result of the tagged commit',
+    (file) => {
+      expect(read(file)).toMatch(/verify:\n(?:\s+.*\n)*?\s+uses: meddleware-hq\/web-foundation\/\.github\/workflows\/require-green-ci\.yml@[0-9a-f]{40}/)
+    },
+  )
+
+  it.each(['.github/workflows/docker-publish.yml', '.github/workflows/npm-publish.yml'])(
+    '%s runs the full CI workflow when there is no green result, and publishes only after either proved the commit',
     (file) => {
       const text = read(file)
-      expect(text).toMatch(/verify:\n(?:\s+.*\n)*?\s+uses: \.\/\.github\/workflows\/node-ci\.yml/)
+      expect(text).toMatch(/\n  ci:\n(?:\s+.*\n)*?\s+uses: \.\/\.github\/workflows\/node-ci\.yml/)
+      expect(text).toContain("needs.verify.outputs.green == 'true' || needs.ci.result == 'success'")
     },
   )
 })

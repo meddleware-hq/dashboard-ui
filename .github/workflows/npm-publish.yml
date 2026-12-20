@@ -22,16 +22,32 @@ permissions:
 
 # Two jobs: CI on the tagged commit, then the publish.
 jobs:
-  # The package is released only if the commit passes exactly what CI runs (audit gate, signatures,
-  # type-check, all linters, tests, build, licences, browser smoke test), as the image release does.
+  # A release needs a CI result for exactly this commit, and it reads it instead of running the checks again: the commit must be on main and `node-ci.yml` must
+  # have a successful run on it (require-green-ci.yml in the web-foundation repository explains). It reports instead of failing, so the job below can run the checks when
+  # there is no such run.
   verify:
-    name: Verify (CI checks)
+    name: Verify (CI is green on this commit)
+    permissions:
+      actions: read
+      contents: read
+    uses: meddleware-hq/web-foundation/.github/workflows/require-green-ci.yml@1592ba8e7f2c9a7a91f32931e57e829907c3e809 # a commit of meddleware-hq/web-foundation
+    with:
+      workflow: node-ci.yml
+      require: false
+
+  # Runs the whole CI only when the read above found no green run for this commit (a path filter skipped it, or the run was deleted): a tag is never released unchecked.
+  ci:
+    name: CI (no green run found)
+    needs: verify
+    if: ${{ needs.verify.outputs.green != 'true' }}
     uses: ./.github/workflows/node-ci.yml
 
   # Build and publish the package; it needs the CI job to have passed.
   publish-npm:
     name: npmjs (@meddleware/dashboard-ui)
-    needs: verify
+    needs: [verify, ci]
+    # Runs when the read or the fallback proved the commit green; a failure or a cancellation anywhere else still stops it.
+    if: ${{ !cancelled() && !failure() && (needs.verify.outputs.green == 'true' || needs.ci.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

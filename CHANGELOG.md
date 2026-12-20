@@ -5,7 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 Releases before 0.1.85 are recorded in the git history only.
 
-## [Unreleased]
+## [0.1.114] - 2026-12-20
+
+### Changed
+
+- Platform packages moved to their latest releases (`@meddleware/access-gate-client` 0.0.20, `@meddleware/design-tokens` 0.1.19, `@meddleware/sealed-storage-client` 0.0.33, `@meddleware/ui` 0.1.52, `@meddleware/wallet-adapter` 0.0.29, `@meddleware/web-utils` 0.0.10, `@meddleware/frontend-config` 0.0.24).
+- The browser-test workflow is read from `meddleware-hq/web-foundation` (the foundation packages moved into that one repository).
 
 ## [0.1.113] - 2026-12-19
 
