@@ -115,3 +115,21 @@ test('the old addresses land on Tools and on each tool', async ({ page }) => {
   }
   expect(errors).toEqual([])
 })
+
+// The dashboard's own router (FU-0231) follows the browser's history: back returns to the list a card was opened from, forward to the tool,
+// and a tab switch replaces the entry instead of adding one.
+test('back and forward move between the screens, and a tab switch adds no history entry', async ({ page }) => {
+  const errors = await watch(page)
+  await tools(page)
+  await page.getByRole('main').getByRole('link', { name: 'Choose who can open a file' }).click()
+  await expect(page).toHaveURL(/\/tools\/sealed-storage$/)
+  await page.getByRole('tab', { name: 'Access Gate', exact: true }).click()
+  await expect(page).toHaveURL(/\/tools\/access-gate$/)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByRole('heading', { name: 'Tools', level: 2 })).toBeVisible()
+  await page.goForward()
+  await expect(page).toHaveURL(/\/tools\/access-gate$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Access Gate')
+  expect(errors).toEqual([])
+})

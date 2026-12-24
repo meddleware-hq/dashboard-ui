@@ -2,11 +2,11 @@
 // One tool at a time, as tabs over every tool the dashboard hosts (`/tools/<id>`): the address names the open tool, and switching tabs
 // updates it (replace, so the back button returns to where the visitor came from, not through every tab). Each tool view is lazy-loaded
 // (its dependencies, the Walrus wasm included, load only when its tab is first opened) and kept alive so switching preserves its state.
-// Vue, the router, the tab components and the tool list.
+// Vue, the tab components, the tool list and the dashboard's router.
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import { AppTabNav, UiTabPanel, useStickyOffset, type AppTab } from '@meddleware/ui'
 import { TOOLS, toolById } from '../tools.js'
+import { useRoute, useRouter } from '../router/index.js'
 
 // The route and router: the address names the open tool.
 const route = useRoute()
@@ -15,17 +15,17 @@ const router = useRouter()
 // One tab per tool.
 const tabs = computed<AppTab[]>(() => TOOLS.map(({ id, name }) => ({ id, label: name })))
 // The tool the address names, or the first tool for an unknown one.
-const fromRoute = (): string => (toolById(String(route.params.tool ?? ''))?.id ?? TOOLS[0]?.id ?? '')
+const fromRoute = (): string => (toolById(route.value.params.tool ?? '')?.id ?? TOOLS[0]?.id ?? '')
 // The open tool's id.
 const active = ref(fromRoute())
 
 // Follow the address when it changes (back, forward, a link).
-watch(() => route.params.tool, () => {
+watch(() => route.value.params.tool, () => {
   active.value = fromRoute()
 })
 // Follow the tab when it changes (replace, so back returns to where the visitor came from).
 watch(active, (id) => {
-  if (route.params.tool !== id) void router.replace({ name: 'tool', params: { tool: id } })
+  if (route.value.params.tool !== id) void router.replace(`/tools/${encodeURIComponent(id)}`)
 })
 
 // The open tool's view.

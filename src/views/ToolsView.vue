@@ -1,11 +1,11 @@
 <script setup lang="ts">
 // The dashboard's first screen: the tools available now, each card opening the tool here (copy review 2, approved 2026-11-20). The
 // platform is not defined by these tools; the list grows.
-// The router, the card component, the shared network and the tool list.
-import { useRouter } from 'vue-router'
+// The card component, the shared network, the tool list and the dashboard's router.
 import { UiCard } from '@meddleware/ui'
 import { useNetwork } from '@meddleware/wallet-adapter'
 import { TOOLS, networkWords } from '../tools.js'
+import { useRouter } from '../router/index.js'
 
 // The router (for in-place navigation) and the network (named on each card).
 const router = useRouter()

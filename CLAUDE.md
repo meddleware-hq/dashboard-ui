@@ -18,7 +18,7 @@ The sidebar has two groups, and the routes are:
   Each view is lazy-loaded and kept alive across tab switches. An unknown id redirects to `/`.
 - **About Meddleware** — the group holds the Treasury (`/treasury`, `TreasuryView`) and two links out (the standards page and the public roadmap).
 
-Sidebar items are real links (`SidebarItem href` through `RouterLink custom`), so they open in a new tab and work without script. Old addresses
+Sidebar items are real links (`SidebarItem :href="router.href(path)"` with `@click="router.follow($event, path)"`), so they open in a new tab and work without script. Old addresses
 redirect: `/blockchain` to `/`, and each earlier per-tool path (`/walrus`, `/walrus-storage`, `/sealed-storage`, `/access-gate`,
 `/token-deployer`, `/token-issuance`) to its `/tools/<id>`. There is no chain selector: the tools list is data (`src/tools.ts`), and a
 new tool is one entry there.
@@ -28,7 +28,14 @@ dependency (it was removed unused on 2026-10-31; add it back with the route when
 
 Below 45em the
 sidebar is a drawer (the Popover API) opened by the header's menu button (`AppHeader sidebar-id="main-nav"`). Each route has a visually hidden
-`h1` (`route.meta.title`); the tools bring their own `h2`.
+`h1` (the route's `title`, or the open tool's name); the tools bring their own `h2`.
+
+**The router is the dashboard's own** (`src/router/index.ts`, on the History API): vue-router 5.5 and later write `vue-router:scroll` to
+sessionStorage on the first navigation, from the router core and with no option to stop it, and the dashboard stores nothing before the visitor
+acts (workspace FU-0231, D211). Do not add vue-router back (`tests/router.test.ts` fails on it) or another router package without checking what it stores. The router keeps
+no Web Storage and no history state, never moves the scroll position, follows the back and forward buttons, and leaves a click with a modifier
+key or another button to the browser. Use `useRoute()` and `useRouter()` from `./router/index.js`; native anchors bind
+`safePath(router.href(path))` (the lint rule on URL bindings).
 
 ## Architectural invariants
 

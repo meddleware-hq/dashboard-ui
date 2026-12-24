@@ -54,8 +54,7 @@
     "@meddleware/walrus-storage-ui": "^0.1.85",
     "@meddleware/web-utils": "^0.0.10",
     "@mysten/sui": "^3.1.1",
-    "vue": "^3.5.44",
-    "vue-router": "~5.4.0"
+    "vue": "^3.5.44"
   },
   "devDependencies": {
     "@lhci/cli": "^0.17.0",
