@@ -97,7 +97,10 @@
       "editorconfig": "^4.0.1",
       "glob": "^14.0.6"
     },
-    "chrome-launcher": "^1.2.3"
+    "chrome-launcher": "^1.2.3",
+    "postcss-html": {
+      "htmlparser2": "^12.0.0"
+    }
   },
   "meddleware": {
     "kind": "app",
