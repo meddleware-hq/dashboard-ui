@@ -7,6 +7,8 @@ Releases before 0.1.85 are recorded in the git history only.
 
 ## [Unreleased]
 
+## [0.1.116] - 2026-12-24
+
 - Sealed Storage 0.0.63 (`@meddleware/sealed-storage-ui` ^0.0.63): storing goes through the Walrus upload relay and is paid from the person's wallet; a gated relay needs a pass, which the Confirm step offers to buy (workspace FU-0246). The build already passes the relay, gate and tip variables and uses the `chain-wasm` CSP profile.
 - Routing: the dashboard has its own small router on the History API (`src/router/index.ts`) instead of vue-router, which from 5.5 writes `vue-router:scroll` to sessionStorage on the first navigation with no way to turn it off; the dashboard stores nothing before the visitor acts (workspace FU-0231, D211). Same addresses, redirects and lazy screens; back and forward, push and replace as before; no Web Storage and no history state. vue-router is no longer a dependency.
 - CI: the green-CI read is pinned to the web-foundation commit that refuses a tag on a commit that is not on main, even when the CI fallback would pass (workspace FU-0361).
