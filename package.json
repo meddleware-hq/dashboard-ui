@@ -46,7 +46,7 @@
     "@meddleware/access-gate-ui": "^0.1.60",
     "@meddleware/design-tokens": "^0.1.19",
     "@meddleware/sealed-storage-client": "^0.0.33",
-    "@meddleware/sealed-storage-ui": "^0.0.62",
+    "@meddleware/sealed-storage-ui": "^0.0.63",
     "@meddleware/token-issuance-ui": "^0.0.62",
     "@meddleware/treasury-ui": "^0.0.41",
     "@meddleware/ui": "^0.1.52",
