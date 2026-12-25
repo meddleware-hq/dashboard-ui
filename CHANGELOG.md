@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 Releases before 0.1.85 are recorded in the git history only.
 
+## [0.1.118] - 2026-12-25
+
+- Dependencies: @meddleware/sealed-storage-ui ^0.0.64, @meddleware/token-issuance-ui ^0.0.63 and @meddleware/walrus-storage-ui ^0.1.86 (the current releases; no API change).
+
 ## [0.1.117] - 2026-12-25
 
 - Dependencies: @meddleware/sealed-storage-client ^0.0.34 (the current release; no API change).
