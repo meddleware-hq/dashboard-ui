@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/dashboard-ui",
-  "version": "0.1.118",
+  "version": "0.1.119",
   "homepage": "https://docs.meddleware.co.uk/",
   "description": "The Meddleware dashboard: the treasury, Walrus storage, sealed storage, access gates and token issuance in one place, with one wallet connection for all five tools. Vue 3 single-page app.",
   "author": "Meddleware <dev@meddleware.co.uk>",
@@ -51,7 +51,7 @@
     "@meddleware/treasury-ui": "^0.0.41",
     "@meddleware/ui": "^0.1.52",
     "@meddleware/wallet-adapter": "^0.0.29",
-    "@meddleware/walrus-storage-ui": "^0.1.86",
+    "@meddleware/walrus-storage-ui": "^0.1.87",
     "@meddleware/web-utils": "^0.0.10",
     "@mysten/sui": "^3.1.1",
     "vue": "^3.5.44"

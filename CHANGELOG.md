@@ -5,11 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 Releases before 0.1.85 are recorded in the git history only.
 
-## [Unreleased]
+## [0.1.119] - 2026-12-26
 
 ### Fixed
 
 - The image takes the mainnet relay gate's settings: `VITE_ACCESS_GATE_SOULBOUND_MAINNET` is a Dockerfile build argument, and the release workflow passes it and `VITE_ACCESS_GATE_ID_MAINNET`. Until now setting the two variables on GitHub and releasing the image again would have changed nothing.
+- The Walrus storage tool refuses a file larger than the relay takes (100 MB) before anything is paid, and offers mainnet only when the relay gate's id is set
+  (@meddleware/walrus-storage-ui ^0.1.87).
 
 ## [0.1.118] - 2026-12-25
 
