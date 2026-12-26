@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 Releases before 0.1.85 are recorded in the git history only.
 
+## [Unreleased]
+
+### Fixed
+
+- The image takes the mainnet relay gate's settings: `VITE_ACCESS_GATE_SOULBOUND_MAINNET` is a Dockerfile build argument, and the release workflow passes it and `VITE_ACCESS_GATE_ID_MAINNET`. Until now setting the two variables on GitHub and releasing the image again would have changed nothing.
+
 ## [0.1.118] - 2026-12-25
 
 - Dependencies: @meddleware/sealed-storage-ui ^0.0.64, @meddleware/token-issuance-ui ^0.0.63 and @meddleware/walrus-storage-ui ^0.1.86 (the current releases; no API change).
