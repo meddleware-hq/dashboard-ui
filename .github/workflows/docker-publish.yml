@@ -90,6 +90,8 @@ jobs:
           cache-from: type=gha,scope=amd64-public
           cache-to: type=gha,scope=amd64-public,mode=max
           # The build-time configuration baked into the public bundle: the network, the relay and gate identifiers, the tip ceiling, the fee treasury and the indexer. None is a secret; every one is documented in .env.example (tests/build-inputs.test.ts keeps the two lists in step).
+          # A setting left out here is lost without an error: the build succeeds and the embedded tool keeps its default. The two
+          # architectures are built from separate lists, so both must name the same settings.
           build-args: |
             VITE_NETWORK=${{ vars.VITE_NETWORK || 'testnet' }}
             VITE_WALRUS_RELAY_TESTNET=${{ vars.VITE_WALRUS_RELAY_TESTNET }}
@@ -148,6 +150,8 @@ jobs:
           cache-from: type=gha,scope=arm64-public
           cache-to: type=gha,scope=arm64-public,mode=max
           # The same arguments as the amd64 build (tests/build-inputs.test.ts checks that both blocks are equal), so both architectures carry the same bundle.
+          # A setting left out here is lost without an error: the build succeeds and the embedded tool keeps its default. The two
+          # architectures are built from separate lists, so both must name the same settings.
           build-args: |
             VITE_NETWORK=${{ vars.VITE_NETWORK || 'testnet' }}
             VITE_WALRUS_RELAY_TESTNET=${{ vars.VITE_WALRUS_RELAY_TESTNET }}
