@@ -57,7 +57,7 @@
     "vue": "^3.5.44"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.17.0",
+    "@lhci/cli": "^0.18.0",
     "@meddleware/frontend-config": "^0.0.24",
     "@playwright/test": "~1.66.0",
     "@types/node": "~26.6.5",
